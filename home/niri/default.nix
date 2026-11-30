@@ -26,10 +26,13 @@
           runHook postInstall
         '';
       })
+
+      pkgs.playerctl
     ];
 
     xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
+    services.playerctld.enable = true;
     wayland.windowManager.niri = {
       enable = true;
     };
