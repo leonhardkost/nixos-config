@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
   ];
 
+  nix-leonhard.audio.enable = true;
   nix-leonhard.graphical.enable = true;
   nix-leonhard.neovim.enable = true;
 
