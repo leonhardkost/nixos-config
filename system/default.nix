@@ -10,11 +10,14 @@
     ./niri.nix
     ./ly.nix
     ./nix.nix
+    ./steam.nix
   ];
 
   environment.systemPackages = with pkgs; [
     wget
   ];
+
+  nixpkgs.config.allowUnfree = true;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
