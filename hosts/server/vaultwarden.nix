@@ -29,7 +29,7 @@ in
 
     virtualHosts.${vaultDomain} = {
       forceSSL = true;
-      useACMEHost = config.nix-leonhard.domain;
+      useACMEHost = domain;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString config.services.vaultwarden.config.ROCKET_PORT}";
         proxyWebsockets = true;

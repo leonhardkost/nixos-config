@@ -23,7 +23,7 @@ in
 
     virtualHosts.${gitDomain} = {
       forceSSL = true;
-      useACMEHost = config.nix-leonhard.domain;
+      useACMEHost = domain;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString config.services.gitea.settings.server.HTTP_PORT}";
         proxyWebsockets = true;

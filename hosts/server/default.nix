@@ -3,6 +3,9 @@
   lib,
   ...
 }:
+let
+  domain = config.nix-leonhard.domain;
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -68,9 +71,9 @@
 
     security.acme = {
       acceptTerms = true;
-      defaults.email = "admin@${config.nix-leonhard.domain}";
+      defaults.email = "admin@${domain}";
       defaults.webroot = "/var/lib/acme/acme-challenge/";
-      certs.${config.nix-leonhard.domain} = {
+      certs.${domain} = {
         group = config.services.nginx.group;
       };
     };
@@ -78,9 +81,9 @@
     services.nginx = {
       enable = true;
 
-      virtualHosts.${config.nix-leonhard.domain} = {
+      virtualHosts.${domain} = {
         forceSSL = true;
-        useACMEHost = config.nix-leonhard.domain;
+        useACMEHost = domain;
         locations."/.well-known/".root = config.security.acme.defaults.webroot;
       };
     };
