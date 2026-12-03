@@ -1,4 +1,6 @@
 {
+  self,
+  config,
   pkgs,
   ...
 }:
@@ -11,7 +13,15 @@
     ./ly.nix
     ./nix.nix
     ./steam.nix
+
+    # Surfshark is not yet upstreamed to nixpkgs.
+    ./surfshark.nix
   ];
+
+  services.surfshark = {
+    enable = config.nix-leonhard.graphical.enable;
+    package = self.packages.${pkgs.stdenv.hostPlatform.system}.surfshark;
+  };
 
   environment.systemPackages = with pkgs; [
     wget
