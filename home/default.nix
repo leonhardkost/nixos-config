@@ -19,6 +19,7 @@ in
     ./niri
     ./kitty.nix
     ./rofi
+    ./waybar
     ./discord.nix
   ];
 
