@@ -12,6 +12,7 @@
     ./niri.nix
     ./ly.nix
     ./nix.nix
+    ./pipewire.nix
     ./steam.nix
 
     # Surfshark is not yet upstreamed to nixpkgs.
