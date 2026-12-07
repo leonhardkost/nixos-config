@@ -30,9 +30,14 @@
       pkgs.playerctl
     ];
 
+    services.playerctld.enable = true;
+
+    dconf.settings."org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
+
     xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
-    services.playerctld.enable = true;
     wayland.windowManager.niri = {
       enable = true;
     };
