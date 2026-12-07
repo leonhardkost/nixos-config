@@ -11,17 +11,6 @@
       enable = true;
       pulse.enable = true;
 
-      wireplumber.extraConfig."51-razer-soft-mixer" = {
-        "monitor.alsa.rules" = [
-          {
-            matches = [ { "device.name" = "~alsa_card.usb-1532_.*"; } ];
-            actions.update-props = {
-              "api.alsa.soft-mixer" = true;
-            };
-          }
-        ];
-      };
-
       extraConfig.pipewire."99-headset-standard-eq" = {
         "context.modules" = [
           {
@@ -390,7 +379,7 @@
               "capture.props" = {
                 "node.name" = "capture.rnnoise_source";
                 "node.passive" = true;
-                # "target.object" = "<mic node name from wpctl status>";
+                "target.object" = "~alsa_input.usb-1532_.*";
               };
               "playback.props" = {
                 "node.name" = "rnnoise_source";
