@@ -20,6 +20,7 @@
       nixPath = lib.mapAttrsToList (key: _: "${key}=flake:${key}") config.nix.registry;
 
       settings.experimental-features = "nix-command flakes";
+      settings.use-xdg-base-directories = true;
     };
 
   programs.home-manager.enable = true;

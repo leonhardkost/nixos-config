@@ -23,6 +23,7 @@
         "nix-command"
         "flakes"
       ];
+      settings.use-xdg-base-directories = true;
 
       channel.enable = false;
     };
