@@ -11,6 +11,18 @@
       enable = true;
       pulse.enable = true;
 
+      wireplumber.extraConfig."53-razer-dither" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [ { "node.name" = "~alsa_output.usb-1532_.*"; } ];
+            actions.update-props = {
+              "dither.noise" = 3;
+              "dither.method" = "wannamaker3";
+            };
+          }
+        ];
+      };
+
       extraConfig.pipewire."99-headset-standard-eq" = {
         "context.modules" = [
           {
