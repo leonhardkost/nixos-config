@@ -23,6 +23,7 @@ window#waybar {
 #clock,
 #pulseaudio,
 #network,
+#language,
 #battery,
 #tray {
   padding: 0 10px;

@@ -6,7 +6,7 @@
 
   "modules-left": ["niri/workspaces", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["pulseaudio", "network", "battery", "tray"],
+  "modules-right": ["pulseaudio", "niri/language", "network", "battery", "tray"],
 
   "niri/workspaces": {
     "justify": "center"
@@ -28,6 +28,10 @@
       "default": ["󰕿", "󰖀", "󰕾"]
     },
     "on-click": "pavucontrol"
+  },
+
+  "niri/language": {
+    "format": "{short}"
   },
 
   "network": {
