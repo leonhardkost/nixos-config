@@ -87,6 +87,7 @@
         "browser.newtabpage.activity-stream.feeds.topsites" = false;
         "browser.newtabpage.activity-stream.widgets.enabled" = false;
         "browser.toolbars.bookmarks.visibility" = "never";
+        "browser.startup.page" = 3;
       };
     };
   };
