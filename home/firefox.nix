@@ -86,7 +86,7 @@
         "sidebar.verticalTabs" = true;
         "browser.newtabpage.activity-stream.feeds.topsites" = false;
         "browser.newtabpage.activity-stream.widgets.enabled" = false;
-        "browser.toolbars.bookmarks.visibility" = "never";
+        "browser.toolbars.bookmarks.visibility" = "newtab";
         "browser.startup.page" = 3;
       };
     };
