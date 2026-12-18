@@ -6,22 +6,24 @@
 }:
 {
   config = lib.mkIf config.nix-leonhard.audio.enable {
+    systemd.user.services.headset-keepalive = {
+      wantedBy = [ "default.target" ];
+      after = [
+        "pipewire.service"
+        "pipewire-pulse.service"
+        "wireplumber.service"
+      ];
+      serviceConfig = {
+        Restart = "always";
+        RestartSec = 2;
+        ExecStart = "${pkgs.ffmpeg}/bin/ffmpeg -loglevel error -f lavfi -i sine=frequency=25:sample_rate=48000 -af volume=0.032 -ac 2 -f pulse -stream_name headset-keepalive default";
+      };
+    };
+
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;
       pulse.enable = true;
-
-      wireplumber.extraConfig."53-razer-dither" = {
-        "monitor.alsa.rules" = [
-          {
-            matches = [ { "node.name" = "~alsa_output.usb-1532_.*"; } ];
-            actions.update-props = {
-              "dither.noise" = 3;
-              "dither.method" = "wannamaker3";
-            };
-          }
-        ];
-      };
 
       extraConfig.pipewire."99-headset-standard-eq" = {
         "context.modules" = [
